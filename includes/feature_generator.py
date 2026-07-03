@@ -237,7 +237,15 @@ def features_generator(string):
         IC_max = max(IC_list)
         
         # mean ionic character:
-        IC_mean = comp.average_electroneg
+        IC_mean = 0.0
+        for ii in range(num_elements):
+            for jj in range(ii+1, num_elements):
+                e1 = mg.Element(str(comp.elements[ii]))
+                e2 = mg.Element(str(comp.elements[jj]))
+                f1 = comp.get_atomic_fraction(e1)
+                f2 = comp.get_atomic_fraction(e2)
+                ic = 1 - np.exp(-(e1.X - e2.X)**2 / 4)
+                IC_mean += f1 * f2 * ic
     
     return_dict = {
         'Material':string,
